@@ -128,6 +128,23 @@ export const performances = [
     details: ['Premier marathon'], recompense: null,
   },
   {
+    // Fiche officielle LiveTrail (capture fournie par Alex le 30 décembre 2026) :
+    // temps 7:20:37, 77e général, 72e sexe, 56e catégorie SE H, UTMB Index 715.
+    // Distance, dénivelé et nombre de finishers : page officielle de la course
+    // (capture fournie par Alex). Effectifs sexe et catégorie non affichés,
+    // donc non publiés. Temps non qualifié de « réel » ni d'« officiel ».
+    id: 'saintelyon', type: 'trail', vedette: true,
+    course: 'SaintéLyon 2026', epreuve: 'SaintéLyon 2026, trail de nuit 80 km', court: 'Trail de nuit 80 km', distance: '80 km',
+    date: '28 et 29 novembre 2026', resultat: '77e / 6 369', tempsReel: null, tempsCourse: '7 h 20 min 37 s', tempsOfficiel: null,
+    classements: [
+      { libelle: 'Classement général', valeur: '77e / 6 369 finishers' },
+      { libelle: 'Hommes', valeur: '72e' },
+      { libelle: 'Catégorie SE H', valeur: '56e' },
+    ],
+    details: ['Dénivelé positif annoncé : 2 500 m', 'De nuit, de Saint-Étienne à Lyon', 'UTMB Index affiché sur la fiche : 715'],
+    recompense: null,
+  },
+  {
     // Capture du classement fournie par Alex (10 novembre 2026). Temps non
     // qualifié de « réel » ni d'« officiel » : la capture n'en dit rien.
     // 1 841 = nombre de finishers affiché ; effectifs Hommes et catégorie non
@@ -165,6 +182,29 @@ export const performances = [
     date: '30 août 2026', resultat: '1 h 25 min 07 s', tempsReel: null, tempsCourse: '1 h 25 min 07 s', tempsOfficiel: null,
     classements: [{ libelle: 'Classement général', valeur: '2e / 44' }],
     details: [], recompense: null, justificatif: null,
+  },
+  {
+    // Diplôme officiel fourni par Alex (30 décembre 2026) : temps 0:33:54,
+    // classement général 72 / 16 452. La liste des résultats (capture) donne
+    // 0:33:54 et 0:34:01 : le premier est le temps réel, le second le temps
+    // officiel (au coup de pistolet). Classement repris du diplôme.
+    id: '10-km-paris-centre', type: 'route',
+    course: '10 km HOKA Paris Centre', epreuve: '10 km · 10 km HOKA Paris Centre', court: '10 km', distance: '10 km',
+    date: '15 novembre 2026', resultat: '33 min 54 s', tempsReel: '33 min 54 s', tempsOfficiel: '34 min 01 s',
+    classements: [{ libelle: 'Classement général', valeur: '72e / 16 452' }],
+    details: [], recompense: null,
+  },
+  {
+    // Capture de la fiche athle.fr fournie par Alex (30 décembre 2026) :
+    // 17'15'' (16'53''). À la demande d'Alex, aucun classement n'est publié
+    // (classement au coup de pistolet, départ perturbé par une chute) et le
+    // temps reste secondaire.
+    id: 'france-5km', type: 'route',
+    course: 'Championnats de France de 5 km', epreuve: 'Championnats de France de 5 km', court: '5 km', distance: '5 km',
+    date: '19 décembre 2026', resultat: 'Participation', tempsReel: null, tempsOfficiel: null,
+    classements: [],
+    details: ['Temps réel : 16 min 53 s (temps officiel : 17 min 15 s), départ perturbé par une chute dans le peloton'],
+    recompense: null,
   },
 
 ];
@@ -569,15 +609,14 @@ export const courses = [
     statut: 'prevu',
     sujet: 'Retour sur route, sur le format court.',
     accueil: true,
-    resultat: null,
+    resultat: '33 min 54 s (temps réel), 72e sur 16 452',
   },
   {
     id: 'saintelyon',
     nom: 'SaintéLyon',
     // Distance et dénivelé communiqués par Alex le 13 octobre 2026 ; le
     // dénivelé reste une estimation tant que le profil officiel n'est pas publié.
-    format: '80 km · environ 2 000 m D+',
-    formatPrecision: 'estimation, profil officiel à venir',
+    format: '80 km · 2 500 m D+',
     date: '28 et 29 novembre 2026',
     type: 'Trail de nuit',
     statut: 'prevu',
@@ -585,11 +624,10 @@ export const courses = [
     sujet: 'Le grand objectif trail de fin 2026, de nuit, entre Saint-Étienne et Lyon.',
     accroche: 'Grand objectif trail de fin 2026',
     dateCourte: 'Novembre 2026',
-    accrocheAccueil: 'Grand objectif trail · Projet de récit YouTube',
+    accrocheAccueil: 'Grand objectif trail de fin 2026',
     logo: 'saintelyon.jpeg', // fourni par Alex (src/assets/logos/)
     accueil: true,
-    projet: 'Projet de récit YouTube',
-    resultat: null,
+    resultat: '77e au général sur 6 369 finishers, en 7 h 20 min 37 s',
   },
   {
     id: 'france-5km',
@@ -599,9 +637,8 @@ export const courses = [
     type: 'Route',
     statut: 'eventuel',
     sujet: 'Participation éventuelle, sans objectif chronométrique : la SaintéLyon passe avant.',
-    reserve: 'Participation non confirmée.',
     accueil: true,
-    resultat: null,
+    resultat: 'Participation (16 min 53 s, départ perturbé par une chute)',
   },
   {
     id: 'paris-2027',
