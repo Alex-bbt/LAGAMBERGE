@@ -30,6 +30,8 @@ const pad = (n) => String(n).padStart(2, '0');
         <p class="caption texte-muted defi__etat" data-etat role="status">Chargement des données Strava…</p>
 
         <div class="defi__donnees" data-donnees hidden>
+          <!-- N'apparaît que si Strava confirme les 365 jours validés (jamais d'après la date). -->
+          <p class="title defi__reussi" data-reussi hidden></p>
           <ul class="defi__tuiles" role="list">
             <li class="defi__tuile defi__tuile--principale">
               <span class="dominant" data-valide>—</span>
@@ -114,6 +116,14 @@ const pad = (n) => String(n).padStart(2, '0');
     if (typeof d.seasonKm === 'number') $('[data-km]').textContent = nf.format(d.seasonKm);
     if (typeof d.seasonMovingTime === 'number') $('[data-temps]').textContent = `${nf.format(Math.round(d.seasonMovingTime / 3600))} h`;
     if (typeof d.seasonRuns === 'number') $('[data-activites]').textContent = nf.format(d.seasonRuns);
+
+    // Défi réussi : uniquement quand tous les jours de l'année sont validés.
+    const reussi = $('[data-reussi]');
+    reussi.hidden = n < total;
+    if (n >= total) {
+      reussi.textContent = `Défi réussi : ${nf.format(n)} jours validés sur ${total}`
+        + (typeof d.seasonKm === 'number' ? `, ${nf.format(d.seasonKm)} km courus en ${annee}.` : '.');
+    }
 
     const part = (n / total) * 100;
     $('[data-barre]').style.setProperty('--part', `${part}%`);

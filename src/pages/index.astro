@@ -31,7 +31,7 @@ const ig = stats.instagram;
 const tt = stats.tiktok;
 const cumul = stats.cumul;
 const chronos = performances.filter((p) => p.accueil);
-const vedetteTrail = performances.find((p) => p.vedette);
+const vedettesTrail = performances.filter((p) => p.vedette);
 const projets = courses.filter((c) => !c.resultat && c.principal);
 const autresEcheances = courses.filter((c) => !c.resultat && !c.principal).length;
 // Chiffres de l'accueil (les valeurs exactes, dont 1 293 participants et
@@ -124,15 +124,15 @@ const marques = references.filter((r) => r.publier);
                 </a>
               </li>
             ))}
-            {vedetteTrail && (
+            {vedettesTrail.map((v) => (
               <li class="chronos-tuiles__large">
-                <a class="tuile-chrono tuile-chrono--trail" href={`/performances#${vedetteTrail.id}`}>
-                  <span class="chiffre title">{vedetteTrail.resultat}</span>
-                  <span class="body">{vedetteTrail.court} · {vedetteTrail.course} · {vedetteTrail.tempsCourse.replace(/ /g, '\u00a0')}</span>
+                <a class="tuile-chrono tuile-chrono--trail" href={`/performances#${v.id}`}>
+                  <span class="chiffre title">{v.resultat}</span>
+                  <span class="body">{v.court} · {v.course} · {v.tempsCourse.replace(/ /g, '\u00a0')}</span>
                   <span class="tuile-chrono__destination caption">Mes performances</span>
                 </a>
               </li>
-            )}
+            ))}
           </ul>
         </div>
       </article>
@@ -216,7 +216,7 @@ const marques = references.filter((r) => r.publier);
             </li>
           ))}
         </ul>
-        <a class="lg-btn lg-btn--glass" href="/projets">{`Tout le calendrier · ${autresEcheances} autres échéances`}</a>
+        <a class="lg-btn lg-btn--glass" href="/projets">{autresEcheances > 0 ? `Tout le calendrier · ${autresEcheances} ${autresEcheances > 1 ? 'autres échéances' : 'autre échéance'}` : 'Tout le calendrier'}</a>
       </div>
     </div>
   </section>
