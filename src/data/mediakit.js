@@ -671,6 +671,9 @@ export const references = [
   { nom: 'Shokz', type: 'reseaux', publier: true, logo: 'shokz.png' },
   { nom: 'Joyfuel', type: 'ugc', publier: true, logo: 'joyfule.png' },
   { nom: 'Vaï Vaï Coco', type: 'ugc', publier: true, logo: 'vaivai-coco.png' },
+  // Ajouté le 30 décembre 2026 à la demande d'Alex (logo fourni par lui) ;
+  // nature non précisée : la mention générale couvre les deux cas.
+  { nom: 'i-run', type: null, publier: true, logo: 'i-run.png' },
   // Hors liste d'Alex : non publiés.
   { nom: 'Brevo', nature: null, publier: false, logo: null },
   { nom: 'Nomio', nature: 'Envoi de produits', publier: false, logo: null },
