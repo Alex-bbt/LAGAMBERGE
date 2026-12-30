@@ -197,13 +197,12 @@ export const performances = [
   {
     // Capture de la fiche athle.fr fournie par Alex (30 décembre 2026) :
     // 17'15'' (16'53''). À la demande d'Alex, aucun classement n'est publié
-    // (classement au coup de pistolet, départ perturbé par une chute) et le
-    // temps reste secondaire.
+    // (classement au coup de pistolet, départ perturbé par une chute).
     id: 'france-5km', type: 'route',
     course: 'Championnats de France de 5 km', epreuve: 'Championnats de France de 5 km', court: '5 km', distance: '5 km',
-    date: '19 décembre 2026', resultat: 'Participation', tempsReel: null, tempsOfficiel: null,
+    date: '19 décembre 2026', resultat: '16 min 53 s', tempsReel: '16 min 53 s', tempsOfficiel: '17 min 15 s',
     classements: [],
-    details: ['Temps réel : 16 min 53 s (temps officiel : 17 min 15 s), départ perturbé par une chute dans le peloton'],
+    details: ['Départ perturbé par une chute dans le peloton'],
     recompense: null,
   },
 
@@ -298,9 +297,10 @@ export const stats = {
     // Même méthode que le relevé du 10 octobre (sommes identiques vérifiées).
     releve: '9 novembre 2026',
     periode: 'du 1er janvier au 9 novembre 2026',
-    abonnes: 9911,
-    releveAbonnes: '9 novembre 2026',
-    abonnesAffichage: '9 000+',
+    // Abonnés : chiffre communiqué par Alex le 30 décembre 2026.
+    abonnes: 10310,
+    releveAbonnes: '30 décembre 2026',
+    abonnesAffichage: '10 000+',
     vues: 5365428,
     vuesAffichage: '5,36 M',
     // Seuils par vidéo : non fournis par les exports du 9 novembre, chacun
@@ -638,13 +638,13 @@ export const courses = [
     statut: 'eventuel',
     sujet: 'Participation éventuelle, sans objectif chronométrique : la SaintéLyon passe avant.',
     accueil: true,
-    resultat: 'Participation (16 min 53 s, départ perturbé par une chute)',
+    resultat: '16 min 53 s (temps réel), départ perturbé par une chute',
   },
   {
     id: 'paris-2027',
     nom: 'Marathon de Paris 2027',
-    // Date officielle non recoupée (4 ou 11 avril selon les sources).
-    date: 'Printemps 2027',
+    // Date communiquée par Alex le 30 décembre 2026.
+    date: '4 avril 2027',
     type: 'Route',
     statut: 'prevu',
     principal: true,
@@ -652,7 +652,6 @@ export const courses = [
     accroche: 'Objectif : moins de 2 h 30',
     accrocheAccueil: 'Objectif : moins de 2 h 30',
     logo: 'marathon-paris.jpg', // fourni par Alex (src/assets/logos/)
-    reserve: 'Date exacte à confirmer (début avril selon les sources).',
     accueil: true,
     resultat: null,
   },
